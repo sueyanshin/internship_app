@@ -74,12 +74,6 @@ class AppAuthProvider extends ChangeNotifier {
 
       _userProfile = profile;
       _profileUrl = profile!.profileUrl ?? user.photoURL;
-
-      // debugPrint('Firebase User: ${_firebaseUser?.uid}');
-      // debugPrint('Profile: ${_userProfile?.profileUrl}');
-      // debugPrint('Auth Initialized: $_isAuthInitialized');
-      // debugPrint('Profile Loading: $_isProfileLoading');
-      // debugPrint('Needs Setup: $needsProfileSetup');
     } catch (e) {
       _errorMessage = "Failed to load profile: $e";
     } finally {
