@@ -5,12 +5,10 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:job_app/models/user_model.dart';
-import 'package:job_app/providers/bottom_nav_provider.dart';
 import 'package:job_app/service/auth_service.dart';
 import 'package:job_app/service/drop_box_upload_service.dart';
 
 class AppAuthProvider extends ChangeNotifier {
-  final BottomNavProvider _navProvider = BottomNavProvider();
   final AuthService _authService;
   // final DriveStorageService _driveStorageService;
   final DropBoxUploadService _dropBoxUploadService;
@@ -154,7 +152,7 @@ class AppAuthProvider extends ChangeNotifier {
       return false;
     }
 
-    if (_pickedImage == null && _userProfile!.profileUrl == null) {
+    if (_pickedImage == null) {
       _errorMessage = "Please pick a profile image.";
       notifyListeners();
       return false;
@@ -315,8 +313,6 @@ class AppAuthProvider extends ChangeNotifier {
     notifyListeners();
     try {
       await _authService.signOut();
-      _firebaseUser = null;
-      _navProvider.changeIndex(0);
     } catch (e) {
       _errorMessage = 'Sign out failed: $e';
     } finally {

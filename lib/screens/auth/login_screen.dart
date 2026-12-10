@@ -173,9 +173,11 @@ class _LoginScreenState extends State<LoginScreen> {
                       Consumer<AppAuthProvider>(
                         builder: (context, provider, child) {
                           return AppIconButton(
-                            onPressed: () async {
-                              await provider.signInWithGoogle();
-                            },
+                            onPressed: provider.isLoading
+                                ? null
+                                : () async {
+                                    await provider.signInWithGoogle();
+                                  },
                             imageIconUrl: 'assets/images/google-logo.jpg',
                             title: 'Google',
                           );
@@ -282,7 +284,7 @@ class AppIconButton extends StatelessWidget {
 
   final String imageIconUrl;
   final String title;
-  final VoidCallback onPressed;
+  final Function()? onPressed;
 
   @override
   Widget build(BuildContext context) {

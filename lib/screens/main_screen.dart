@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:job_app/core/theme/app_colors.dart';
+import 'package:job_app/models/user_model.dart';
+import 'package:job_app/providers/app_auth_provider.dart';
+import 'package:job_app/screens/employer/employer_home_screen.dart';
 import 'package:job_app/screens/student/applications_screen.dart';
 import 'package:job_app/screens/student/student_home_screen.dart';
 import 'package:job_app/screens/shared/notifications_screen.dart';
@@ -8,30 +11,59 @@ import 'package:job_app/providers/bottom_nav_provider.dart';
 import 'package:job_app/screens/shared/search_screen.dart';
 import 'package:provider/provider.dart';
 
-class MainScreen extends StatelessWidget {
-  new({super.key});
-  final List<Widget> _screens = [
-    StudentHomeScreen(),
-    SearchScreen(),
-    ApplicationsScreen(),
-    NotificationsScreen(),
-    ProfileScreen(),
-  ];
+class MainScreen extends StatefulWidget {
+  const new({super.key});
+
+  @override
+  State<MainScreen> createState() => _MainScreenState();
+}
+
+class _MainScreenState extends State<MainScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        context.read<BottomNavProvider>().changeIndex(0);
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    final role = context.select<AppAuthProvider, UserRole>(
+      (provider) => provider.userRole,
+    );
+
+    final rawIndex = context.watch<BottomNavProvider>().currentIndex;
+    final tabs = getNavTabsForRole(role);
+
+    final screens = role == UserRole.student
+        ? const [
+            StudentHomeScreen(),
+            SearchScreen(),
+            ApplicationsScreen(),
+            NotificationsScreen(),
+            ProfileScreen(),
+          ]
+        : const [
+            EmployerHomeScreen(),
+            SearchScreen(),
+            NotificationsScreen(),
+            ProfileScreen(),
+          ];
+    final safeIndex = rawIndex >= screens.length ? 0 : rawIndex;
+
     return Scaffold(
-      body: Consumer<BottomNavProvider>(
-        builder: (context, navProvider, child) =>
-            _screens[navProvider.currentIndex],
-      ),
-      bottomNavigationBar: CustomBottomNavBar(),
+      body: IndexedStack(index: safeIndex, children: screens),
+      bottomNavigationBar: CustomBottomNavBar(tabs: tabs),
     );
   }
 }
 
 class CustomBottomNavBar extends StatelessWidget {
-  const new({super.key});
+  final List<CustomNavItem> tabs;
+  const new({super.key, required this.tabs});
 
   @override
   Widget build(BuildContext context) {
@@ -58,42 +90,84 @@ class CustomBottomNavBar extends StatelessWidget {
           child: Row(
             mainAxisAlignment: .spaceBetween,
             crossAxisAlignment: .center,
-            children: [
-              CustomNavItem(
-                selectedIcon: Icons.home_rounded,
-                unselectedIcon: Icons.home_outlined,
-                label: 'Home',
-                index: 0,
-              ),
-              CustomNavItem(
-                selectedIcon: Icons.search_rounded,
-                unselectedIcon: Icons.search_outlined,
-                label: 'Search',
-                index: 1,
-              ),
-              CustomNavItem(
-                selectedIcon: Icons.description_rounded,
-                unselectedIcon: Icons.description_outlined,
-                label: 'Applications',
-                index: 2,
-              ),
-              CustomNavItem(
-                selectedIcon: Icons.notifications_rounded,
-                unselectedIcon: Icons.notifications_none,
-                label: 'Notifications',
-                index: 3,
-              ),
-              CustomNavItem(
-                selectedIcon: Icons.person_rounded,
-                unselectedIcon: Icons.person_outline_rounded,
-                label: 'Profile',
-                index: 4,
-              ),
-            ],
+            children: List.generate(tabs.length, (index) {
+              final tab = tabs[index];
+              return CustomNavItem(
+                selectedIcon: tab.selectedIcon,
+                unselectedIcon: tab.unselectedIcon,
+                label: tab.label,
+                index: index,
+              );
+            }),
           ),
         );
       },
     );
+  }
+}
+
+List<CustomNavItem> getNavTabsForRole(UserRole role) {
+  if (role == UserRole.student) {
+    return const [
+      CustomNavItem(
+        selectedIcon: Icons.home_rounded,
+        unselectedIcon: Icons.home_outlined,
+        label: 'Home',
+        index: 0,
+      ),
+      CustomNavItem(
+        selectedIcon: Icons.search_rounded,
+        unselectedIcon: Icons.search_outlined,
+        label: 'Search',
+        index: 1,
+      ),
+      CustomNavItem(
+        selectedIcon: Icons.description_rounded,
+        unselectedIcon: Icons.description_outlined,
+        label: 'Applications',
+        index: 2,
+      ),
+      CustomNavItem(
+        selectedIcon: Icons.notifications_rounded,
+        unselectedIcon: Icons.notifications_none,
+        label: 'Notifications',
+        index: 3,
+      ),
+      CustomNavItem(
+        selectedIcon: Icons.person_rounded,
+        unselectedIcon: Icons.person_outline_rounded,
+        label: 'Profile',
+        index: 4,
+      ),
+    ];
+  } else {
+    return [
+      CustomNavItem(
+        selectedIcon: Icons.home_rounded,
+        unselectedIcon: Icons.home_outlined,
+        label: 'Home',
+        index: 0,
+      ),
+      CustomNavItem(
+        selectedIcon: Icons.search_rounded,
+        unselectedIcon: Icons.search_outlined,
+        label: 'Search',
+        index: 1,
+      ),
+
+      CustomNavItem(
+        selectedIcon: Icons.notifications_rounded,
+        unselectedIcon: Icons.notifications_none,
+        label: 'Notifications',
+        index: 2,
+      ),
+      CustomNavItem(
+        selectedIcon: Icons.person_rounded,
+        unselectedIcon: Icons.person_outline_rounded,
+        label: 'Profile',
+        index: 3,
+      ),
+    ];
   }
 }
 
