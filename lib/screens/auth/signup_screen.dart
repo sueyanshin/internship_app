@@ -114,12 +114,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     keyboardType: .phone,
                     textInputAction: .next,
                     prefixIcon: Icons.phone_outlined,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Please enter your phone number';
-                      }
-                      return null;
-                    },
+                    // validator: (value) {
+                    //   if (value == null || value.isEmpty) {
+                    //     return 'Please enter your phone number';
+                    //   }
+                    //   return null;
+                    // },
                   ),
 
                   const SizedBox(height: 20),

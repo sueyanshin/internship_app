@@ -10,7 +10,7 @@ import 'package:job_app/screens/main_screen.dart';
 import 'package:job_app/screens/providers/bottom_nav_provider.dart';
 import 'package:job_app/screens/providers/tab_provider.dart';
 import 'package:job_app/screens/providers/app_auth_provider.dart';
-import 'package:job_app/screens/auth/upload_profile_image_screen.dart';
+import 'package:job_app/screens/auth/complete_profile_setup_screen.dart';
 import 'package:job_app/service/auth_service.dart';
 import 'package:job_app/service/drop_box_upload_service.dart';
 import 'package:provider/provider.dart';
@@ -70,7 +70,7 @@ class MyApp extends StatelessWidget {
           }
           // upload profile image requried
           if (provider.needsProfileSetup) {
-            return UploadProfileImageScreen();
+            return CompleteProfileSetupScreen();
           }
 
           return MainScreen();

@@ -120,6 +120,7 @@ class AuthService {
           'email': user.email,
           'phone': phoneNumber,
           'profileUrl': profileUrl,
+          'isProfileCompleted': false,
           'createdAt': FieldValue.serverTimestamp(),
         });
 

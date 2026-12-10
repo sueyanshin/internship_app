@@ -24,6 +24,11 @@ class AppAuthProvider extends ChangeNotifier {
   bool _isAuthInitialized = false;
   StreamSubscription<User?>? _authSubscription;
   UserModel? _userProfile;
+  UserRole? _selectedUserRole;
+
+  UserRole get userRole => _userProfile?.userRole ?? UserRole.student;
+
+  UserRole? get selectedUserRole => _selectedUserRole;
 
   XFile? _pickedImage;
   String? _profileUrl;
@@ -39,8 +44,9 @@ class AppAuthProvider extends ChangeNotifier {
   XFile? get pickedImage => _pickedImage;
   String? get profileUrl => _profileUrl;
   UserModel? get userProfile => _userProfile;
+
   bool get needsProfileSetup {
-    return _firebaseUser != null && _userProfile?.isProfileCompleted != true;
+    return _firebaseUser != null && _userProfile?.isProfileCompleted == false;
   }
 
   AppAuthProvider(this._authService, this._dropBoxUploadService) {
@@ -48,6 +54,10 @@ class AppAuthProvider extends ChangeNotifier {
       _handleAuthStateChanged(user);
       notifyListeners();
     });
+  }
+  void setUserRole(UserRole role) {
+    _selectedUserRole = role;
+    notifyListeners();
   }
 
   Future<void> _handleAuthStateChanged(User? user) async {
@@ -110,6 +120,7 @@ class AppAuthProvider extends ChangeNotifier {
     _userProfile = null;
     _profileUrl = null;
     _pickedImage = null;
+    _selectedUserRole = null;
     notifyListeners();
   }
 
@@ -127,6 +138,75 @@ class AppAuthProvider extends ChangeNotifier {
       }
     } catch (e) {
       _errorMessage = "Failed to pick image";
+      notifyListeners();
+    }
+  }
+
+  Future<bool> completeProfileSetup() async {
+    if (_selectedUserRole == null) {
+      _errorMessage = "Please select user role.";
+      notifyListeners();
+      return false;
+    }
+    if (_userProfile == null) {
+      _errorMessage = "User profile not loaded";
+      notifyListeners();
+      return false;
+    }
+
+    if (_pickedImage == null && _userProfile!.profileUrl == null) {
+      _errorMessage = "Please pick a profile image.";
+      notifyListeners();
+      return false;
+    }
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      final imageUrl = await _uploadeProfileImageToDropbox();
+      if (imageUrl == null) {
+        _errorMessage = "Image upload failed.";
+        return false;
+      }
+
+      final updatedUser = _userProfile!.copyWith(
+        userRole: _selectedUserRole,
+        isProfileCompleted: true,
+        profileUrl: imageUrl,
+      );
+      await _authService.updateUserProfile(updatedUser.uid, updatedUser);
+      _userProfile = updatedUser;
+      return true;
+    } catch (e) {
+      _errorMessage = "Profile setup failed: $e";
+      return false;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<String?> _uploadeProfileImageToDropbox() async {
+    if (_pickedImage == null) return null;
+
+    _isImageUploading = true;
+    notifyListeners();
+
+    try {
+      final fileName =
+          '${DateTime.now().millisecondsSinceEpoch}_${_pickedImage!.name}';
+      ////uploads is folder name created in drop box admin panel
+      final dropBoxPath = '/uploads/$fileName';
+
+      final imageUrl = await _dropBoxUploadService.uploadPhotoAndGetDirectUrl(
+        imageFile: File(_pickedImage!.path),
+        dropboxPath: dropBoxPath,
+      );
+      _pickedImage = null;
+      return imageUrl;
+    } finally {
+      _isImageUploading = false;
       notifyListeners();
     }
   }
@@ -159,15 +239,7 @@ class AppAuthProvider extends ChangeNotifier {
       // final fileId = result['fileId'];
 
       // upload to dropbox
-      final fileName =
-          '${DateTime.now().millisecondsSinceEpoch}_${_pickedImage!.name}';
-      ////uploads is folder name created in drop box admin panel
-      final dropBoxPath = '/uploads/$fileName';
-
-      final imageUrl = await _dropBoxUploadService.uploadPhotoAndGetDirectUrl(
-        imageFile: File(_pickedImage!.path),
-        dropboxPath: dropBoxPath,
-      );
+      final imageUrl = await _uploadeProfileImageToDropbox();
 
       // save URL to firestore
       await _authService.saveProfileImageUrl(
