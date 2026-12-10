@@ -7,12 +7,13 @@ import 'package:image_picker/image_picker.dart';
 import 'package:job_app/models/user_model.dart';
 import 'package:job_app/screens/providers/bottom_nav_provider.dart';
 import 'package:job_app/service/auth_service.dart';
-import 'package:job_app/service/drive_storage_service.dart';
+import 'package:job_app/service/drop_box_upload_service.dart';
 
 class AppAuthProvider extends ChangeNotifier {
   final BottomNavProvider _navProvider = BottomNavProvider();
   final AuthService _authService;
-  final DriveStorageService _driveStorageService;
+  // final DriveStorageService _driveStorageService;
+  final DropBoxUploadService _dropBoxUploadService;
 
   final ImagePicker _picker = ImagePicker();
 
@@ -42,7 +43,7 @@ class AppAuthProvider extends ChangeNotifier {
     return _firebaseUser != null && _userProfile?.isProfileCompleted != true;
   }
 
-  AppAuthProvider(this._authService, this._driveStorageService) {
+  AppAuthProvider(this._authService, this._dropBoxUploadService) {
     _authSubscription = _authService.authStateChanges.listen((User? user) {
       _handleAuthStateChanged(user);
       notifyListeners();
@@ -146,25 +147,36 @@ class AppAuthProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final driveApi = await _authService.getActiveDriveApi();
+      // final driveApi = await _authService.getActiveDriveApi();
 
       // upload to drive
-      final result = await _driveStorageService.uploadProfileImage(
-        driveApi: driveApi,
+      // final result = await _driveStorageService.uploadProfileImage(
+      //   driveApi: driveApi,
+      //   imageFile: File(_pickedImage!.path),
+      //   userId: _firebaseUser!.uid,
+      // );
+      // final newPhotoUrl = result['profileUrl']!;
+      // final fileId = result['fileId'];
+
+      // upload to dropbox
+      final fileName =
+          '${DateTime.now().millisecondsSinceEpoch}_${_pickedImage!.name}';
+      ////uploads is folder name created in drop box admin panel
+      final dropBoxPath = '/uploads/$fileName';
+
+      final imageUrl = await _dropBoxUploadService.uploadPhotoAndGetDirectUrl(
         imageFile: File(_pickedImage!.path),
-        userId: _firebaseUser!.uid,
+        dropboxPath: dropBoxPath,
       );
-      final newPhotoUrl = result['profileUrl']!;
-      final fileId = result['fileId'];
 
       // save URL to firestore
       await _authService.saveProfileImageUrl(
         uid: _firebaseUser!.uid,
-        profileUrl: newPhotoUrl,
-        driveFileId: fileId!,
+        profileUrl: imageUrl!,
+        // driveFileId: fileId!,
       );
 
-      _profileUrl = newPhotoUrl;
+      _profileUrl = imageUrl;
       _pickedImage = null;
       await fetchUserProfile();
       return true;
@@ -231,6 +243,7 @@ class AppAuthProvider extends ChangeNotifier {
     notifyListeners();
     try {
       await _authService.signOut();
+      _firebaseUser = null;
       _navProvider.changeIndex(0);
     } catch (e) {
       _errorMessage = 'Sign out failed: $e';

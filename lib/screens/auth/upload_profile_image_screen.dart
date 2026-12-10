@@ -21,9 +21,11 @@ class UploadProfileImageScreen extends StatelessWidget {
               crossAxisAlignment: .stretch,
               children: [
                 GestureDetector(
-                  onTap: () {
-                    provider.pickImage();
-                  },
+                  onTap: provider.isImageUploading
+                      ? null
+                      : () {
+                          provider.pickImage();
+                        },
                   child: CircleAvatar(
                     radius: 80,
                     backgroundImage: provider.pickedImage != null
@@ -37,11 +39,11 @@ class UploadProfileImageScreen extends StatelessWidget {
                 const SizedBox(height: 40),
                 AppButton(
                   title: provider.isImageUploading ? 'Uploading...' : 'Upload',
-                  onPressed: () async {
-                    provider.isImageUploading
-                        ? null
-                        : await provider.saveImage();
-                  },
+                  onPressed: provider.isImageUploading
+                      ? null
+                      : () async {
+                          await provider.saveImage();
+                        },
                 ),
               ],
             ),

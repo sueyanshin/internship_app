@@ -87,8 +87,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       backgroundColor: Colors.redAccent,
                       foregroundColor: theme.colorScheme.onPrimary,
                     ),
-                    onPressed: () {
-                      provider.signOut();
+                    onPressed: () async {
+                      await provider.signOut();
                       provider.clearUser();
                       if (context.mounted) {
                         Navigator.of(context)

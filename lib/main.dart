@@ -12,14 +12,15 @@ import 'package:job_app/screens/providers/tab_provider.dart';
 import 'package:job_app/screens/providers/app_auth_provider.dart';
 import 'package:job_app/screens/auth/upload_profile_image_screen.dart';
 import 'package:job_app/service/auth_service.dart';
-import 'package:job_app/service/drive_storage_service.dart';
+import 'package:job_app/service/drop_box_upload_service.dart';
 import 'package:provider/provider.dart';
 
 Future<void> main() async {
   await dotenv.load(fileName: ".env");
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  final driveStorageService = DriveStorageService();
+  // final driveStorageService = DriveStorageService();
+  final dropBoxUploadService = DropBoxUploadService();
 
   runApp(
     MultiProvider(
@@ -29,7 +30,7 @@ Future<void> main() async {
         ChangeNotifierProvider(
           create: (_) => AppAuthProvider(
             AuthService(FirebaseAuth.instance, FirebaseFirestore.instance),
-            driveStorageService,
+            dropBoxUploadService,
           ),
         ),
       ],

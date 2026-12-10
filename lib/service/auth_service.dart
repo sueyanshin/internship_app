@@ -136,11 +136,11 @@ class AuthService {
   Future<void> saveProfileImageUrl({
     required String uid,
     required String profileUrl,
-    required String driveFileId,
+    // required String driveFileId,
   }) async {
     await _firestore.collection('users').doc(uid).set({
       'profileUrl': profileUrl,
-      'driveFileId': driveFileId,
+      // 'driveFileId': driveFileId,
       'isProfileCompleted': true,
       'updatedAt': FieldValue.serverTimestamp(),
     }, SetOptions(merge: true));
