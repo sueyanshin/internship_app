@@ -8,7 +8,7 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:job_app/models/user_model.dart';
 
 class AuthService {
-  AuthService(this._auth, this._firestore);
+  AuthService({required this._auth, required this._firestore});
 
   final FirebaseAuth _auth;
   final FirebaseFirestore _firestore;

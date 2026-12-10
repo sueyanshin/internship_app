@@ -10,7 +10,7 @@ import 'package:provider/provider.dart';
 
 class TabWidget extends StatefulWidget {
   const new({super.key, required this.internship});
-  final Internship internship;
+  final InternshipModel internship;
 
   @override
   State<TabWidget> createState() => _TabWidgetState();

@@ -3,15 +3,18 @@ import 'package:job_app/models/internship.dart';
 import 'package:job_app/models/skill_tag_data.dart';
 import 'package:job_app/models/timeline_step.dart';
 
-List<Internship> internships = [
-  Internship(
-    title: 'Mobile App Developer Intern',
-    company: 'Google',
+List<InternshipModel> internships = [
+  InternshipModel(
+    id: '1',
+    employerId: '1',
+    jobTitle: 'Mobile App Developer Intern',
+    companyName: 'Google',
     location: 'Remote',
-    duration: '3–6 months',
-    type: 'Internship',
-    logoUrl: 'assets/images/google-logo.jpg',
-    images: ['assets/images/office2.jpg', 'assets/images/office3.jpg'],
+    internshipPeriod: '3–6 months',
+    workType: WorkType.onSite,
+    companyLogoUrl: 'assets/images/google-logo.jpg',
+    // images: ['assets/images/office2.jpg', 'assets/images/office3.jpg'],
+
     description:
         'Join our mobile team to build and improve Android '
         'and iOS applications. Work with experienced engineers '
@@ -28,33 +31,47 @@ List<Internship> internships = [
       'Good problem-solving skills',
       'Passionate about mobile development',
     ],
-    postedAt: '3 days ago',
+    benefits: [],
+    companyWebsite: "",
+    isActive: true,
+    createdAt: DateTime.now(),
   ),
-  Internship(
-    title: 'Flutter Developer Intern',
-    company: 'Tech Solutions',
+  InternshipModel(
+    id: '1',
+    employerId: '1',
+    jobTitle: 'Flutter Developer Intern',
+    companyName: 'Tech Solutions',
     location: 'Yangon, Myanmar',
-    duration: '3 months',
-    type: 'Internship',
-    logoUrl: 'assets/images/flutter-logo.png',
+    internshipPeriod: '3 months',
+    workType: WorkType.hybrid,
+    companyLogoUrl: 'assets/images/flutter-logo.png',
     images: [],
+    benefits: [],
+    companyWebsite: "",
+    isActive: true,
     description: '',
     responsibilities: [],
     requirements: [],
-    postedAt: '5 days ago',
+    createdAt: DateTime.now(),
   ),
-  Internship(
-    title: 'UI/UX Design Intern',
-    company: 'Creative Studio',
+  InternshipModel(
+    id: '1',
+    employerId: '1',
+    jobTitle: 'UI/UX Design Intern',
+    companyName: 'Creative Studio',
     location: 'Remote',
-    duration: '3 months',
-    type: 'Internship',
-    logoUrl: 'assets/images/figma-logo.png',
+    internshipPeriod: '3 months',
+    workType: WorkType.remote,
+    companyLogoUrl: 'assets/images/figma-logo.png',
     images: [],
+    benefits: [],
+    companyWebsite: "",
+    isActive: true,
+
     description: '',
     responsibilities: [],
     requirements: [],
-    postedAt: '1 week ago',
+    createdAt: DateTime.now(),
   ),
 ];
 

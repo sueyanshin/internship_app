@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:job_app/screens/profile/edit_profile_screen.dart';
 import 'package:job_app/providers/app_auth_provider.dart';
+import 'package:job_app/widgets/app_button.dart';
 import 'package:provider/provider.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -18,6 +19,36 @@ class _ProfileScreenState extends State<ProfileScreen> {
       context.read<AppAuthProvider>().fetchUserProfile();
     });
     super.initState();
+  }
+
+  void _confirmSignOut(BuildContext context) async {
+    final provider = context.read<AppAuthProvider>();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      barrierDismissible: true,
+      builder: (dialogContext) => AlertDialog(
+        title: Text("Sign out"),
+        content: Text("Are you sure you want to sign out?"),
+        actions: [
+          AppButton(
+            backgroundColor: Colors.transparent,
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            title: 'Cancel',
+          ),
+          AppButton(
+            title: 'Sign out',
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      await provider.signOut();
+      provider.clearUser();
+      if (context.mounted) {
+        Navigator.of(context).popUntil((route) => route.isFirst);
+      }
+    }
   }
 
   @override
@@ -87,14 +118,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       backgroundColor: Colors.redAccent,
                       foregroundColor: theme.colorScheme.onPrimary,
                     ),
-                    onPressed: () async {
-                      await provider.signOut();
-                      provider.clearUser();
-                      if (context.mounted) {
-                        Navigator.of(context)
-                            .popUntil((route) => route.isFirst);
-                      }
-                    },
+                    onPressed: provider.isLoading
+                        ? null
+                        : () => _confirmSignOut(context),
+
+                    //  () async {
+                    //     await provider.signOut();
+                    //     provider.clearUser();
+                    //     if (context.mounted) {
+                    //       Navigator.of(context)
+                    //           .popUntil((route) => route.isFirst);
+                    //     }
+                    //   },
                     icon: Icon(Icons.logout),
 
                     label: Text('Sign out'),

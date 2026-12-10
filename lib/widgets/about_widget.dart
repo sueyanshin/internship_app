@@ -4,7 +4,7 @@ import 'package:job_app/models/internship.dart';
 
 class AboutWidget extends StatelessWidget {
   const new({super.key, required this.internship});
-  final Internship internship;
+  final InternshipModel internship;
 
   @override
   Widget build(BuildContext context) {

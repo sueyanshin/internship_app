@@ -47,7 +47,10 @@ class AppAuthProvider extends ChangeNotifier {
     return _firebaseUser != null && _userProfile?.isProfileCompleted == false;
   }
 
-  AppAuthProvider(this._authService, this._dropBoxUploadService) {
+  AppAuthProvider({
+    required this._authService,
+    required this._dropBoxUploadService,
+  }) {
     _authSubscription = _authService.authStateChanges.listen((User? user) {
       _handleAuthStateChanged(user);
       notifyListeners();

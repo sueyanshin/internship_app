@@ -7,7 +7,7 @@ import 'package:job_app/widgets/tab_widget.dart';
 
 class JobDetailsScreen extends StatefulWidget {
   const new({super.key, required this.internship});
-  final Internship internship;
+  final InternshipModel internship;
 
   @override
   State<JobDetailsScreen> createState() => _JobDetailsScreenState();
@@ -33,7 +33,9 @@ class _JobDetailsScreenState extends State<JobDetailsScreen> {
         headerSliverBuilder: (context, innerBoxIsScrolled) {
           return [
             SliverToBoxAdapter(
-              child: HorizontalImageList(images: widget.internship.images),
+              child: HorizontalImageList(
+                images: widget.internship.images ?? [],
+              ),
             ),
             SliverPadding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -43,16 +45,19 @@ class _JobDetailsScreenState extends State<JobDetailsScreen> {
                   children: [
                     const SizedBox(height: 20),
                     Text(
-                      widget.internship.title,
+                      widget.internship.jobTitle,
                       style: theme.textTheme.titleLarge,
                     ),
                     const SizedBox(height: 10),
                     Row(
                       children: [
-                        Image.asset(widget.internship.logoUrl, width: 40),
+                        Image.asset(
+                          widget.internship.companyLogoUrl!,
+                          width: 40,
+                        ),
                         const SizedBox(width: 10),
                         Text(
-                          widget.internship.company,
+                          widget.internship.companyName!,
                           style: theme.textTheme.titleMedium,
                         ),
                       ],
@@ -74,7 +79,7 @@ class _JobDetailsScreenState extends State<JobDetailsScreen> {
                           size: 20,
                         ),
                         const SizedBox(width: 10),
-                        Text(widget.internship.duration),
+                        Text(widget.internship.internshipPeriod),
                         Spacer(),
 
                         Container(
@@ -84,7 +89,7 @@ class _JobDetailsScreenState extends State<JobDetailsScreen> {
                             color: Colors.greenAccent.shade100,
                           ),
                           child: Text(
-                            widget.internship.type,
+                            widget.internship.workType.name,
                             style: theme.textTheme.bodySmall!.copyWith(
                               color: AppColors.green,
                               fontWeight: .bold,

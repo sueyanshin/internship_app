@@ -5,7 +5,7 @@ import 'package:job_app/models/internship.dart';
 class JobCard extends StatelessWidget {
   const JobCard({super.key, required this.internship, required this.onTap});
 
-  final Internship internship;
+  final InternshipModel internship;
   final VoidCallback onTap;
 
   @override
@@ -36,7 +36,7 @@ class JobCard extends StatelessWidget {
             ClipRRect(
               borderRadius: BorderRadius.circular(8),
               child: Image.asset(
-                internship.logoUrl,
+                internship.companyLogoUrl ?? "",
                 fit: BoxFit.cover,
                 width: 50,
                 height: 50,
@@ -58,7 +58,7 @@ class JobCard extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              internship.title,
+                              internship.jobTitle,
                               style: theme.textTheme.titleSmall?.copyWith(
                                 fontWeight: FontWeight.bold,
                               ),
@@ -67,7 +67,7 @@ class JobCard extends StatelessWidget {
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              internship.company,
+                              internship.companyName ?? "",
                               style: TextStyle(color: AppColors.textSecondary),
                             ),
                           ],
@@ -101,7 +101,7 @@ class JobCard extends StatelessWidget {
                       ),
                       const Spacer(),
                       Text(
-                        internship.postedAt,
+                        internship.createdAt.toString(),
                         style: TextStyle(
                           color: AppColors.textSecondary,
                           fontSize: 12,

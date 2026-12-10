@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:job_app/core/theme/app_theme.dart';
 import 'package:job_app/firebase_options.dart';
+import 'package:job_app/providers/internship_post_provider.dart';
 import 'package:job_app/screens/auth/login_screen.dart';
 import 'package:job_app/screens/main_screen.dart';
 import 'package:job_app/providers/bottom_nav_provider.dart';
@@ -13,14 +14,23 @@ import 'package:job_app/providers/app_auth_provider.dart';
 import 'package:job_app/screens/auth/complete_profile_setup_screen.dart';
 import 'package:job_app/service/auth_service.dart';
 import 'package:job_app/service/drop_box_upload_service.dart';
+import 'package:job_app/service/internship_service.dart';
 import 'package:provider/provider.dart';
 
 Future<void> main() async {
   await dotenv.load(fileName: ".env");
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  // Firebase
+  final firebaseAuth = FirebaseAuth.instance;
+  final firestore = FirebaseFirestore.instance;
+
+  // Services
   // final driveStorageService = DriveStorageService();
+  final authService = AuthService(auth: firebaseAuth, firestore: firestore);
   final dropBoxUploadService = DropBoxUploadService();
+  final internshipService = InternshipService(firestore: firestore);
 
   runApp(
     MultiProvider(
@@ -29,9 +39,13 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => TabProvider()),
         ChangeNotifierProvider(
           create: (_) => AppAuthProvider(
-            AuthService(FirebaseAuth.instance, FirebaseFirestore.instance),
-            dropBoxUploadService,
+            authService: authService,
+            dropBoxUploadService: dropBoxUploadService,
           ),
+        ),
+        ChangeNotifierProvider(
+          create: (_) =>
+              InternshipPostProvider(internshipService: internshipService),
         ),
       ],
       child: const MyApp(),
