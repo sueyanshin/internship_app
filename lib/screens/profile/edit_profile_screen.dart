@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:job_app/screens/providers/app_auth_provider.dart';
+import 'package:job_app/providers/app_auth_provider.dart';
 import 'package:job_app/widgets/app_button.dart';
 import 'package:job_app/widgets/app_text_field.dart';
 import 'package:provider/provider.dart';

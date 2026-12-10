@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:job_app/models/user_model.dart';
-import 'package:job_app/screens/providers/app_auth_provider.dart';
+import 'package:job_app/providers/app_auth_provider.dart';
 import 'package:job_app/widgets/app_button.dart';
 import 'package:provider/provider.dart';
 
@@ -113,7 +113,6 @@ class _RoleCard extends StatelessWidget {
   final VoidCallback onTap;
 
   const new({
-    super.key,
     required this.title,
     required this.subtitle,
     required this.icon,

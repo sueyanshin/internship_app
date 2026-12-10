@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:job_app/data/mock_data.dart';
-import 'package:job_app/screens/job_details_screen.dart';
-import 'package:job_app/screens/my_progress_screen.dart';
-import 'package:job_app/screens/providers/app_auth_provider.dart';
+import 'package:job_app/screens/shared/job_details_screen.dart';
+import 'package:job_app/screens/student/my_progress_screen.dart';
+import 'package:job_app/providers/app_auth_provider.dart';
 import 'package:job_app/widgets/banner_card.dart';
 import 'package:job_app/widgets/header_section.dart';
 import 'package:job_app/widgets/job_card.dart';
@@ -11,14 +11,14 @@ import 'package:job_app/widgets/skill_widget.dart';
 import 'package:job_app/widgets/title_see_all_widget.dart';
 import 'package:provider/provider.dart';
 
-class HomeScreen extends StatefulWidget {
+class StudentHomeScreen extends StatefulWidget {
   const new({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  State<StudentHomeScreen> createState() => _StudentHomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _StudentHomeScreenState extends State<StudentHomeScreen> {
   @override
   void initState() {
     super.initState();

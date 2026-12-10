@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:job_app/core/theme/app_colors.dart';
-import 'package:job_app/screens/applications_screen.dart';
-import 'package:job_app/screens/home_screen.dart';
-import 'package:job_app/screens/notifications_screen.dart';
+import 'package:job_app/screens/student/applications_screen.dart';
+import 'package:job_app/screens/student/student_home_screen.dart';
+import 'package:job_app/screens/shared/notifications_screen.dart';
 import 'package:job_app/screens/profile/profile_screen.dart';
-import 'package:job_app/screens/providers/bottom_nav_provider.dart';
-import 'package:job_app/screens/search_screen.dart';
+import 'package:job_app/providers/bottom_nav_provider.dart';
+import 'package:job_app/screens/shared/search_screen.dart';
 import 'package:provider/provider.dart';
 
 class MainScreen extends StatelessWidget {
   new({super.key});
   final List<Widget> _screens = [
-    HomeScreen(),
+    StudentHomeScreen(),
     SearchScreen(),
     ApplicationsScreen(),
     NotificationsScreen(),

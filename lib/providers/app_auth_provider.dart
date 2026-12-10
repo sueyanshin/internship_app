@@ -5,7 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:job_app/models/user_model.dart';
-import 'package:job_app/screens/providers/bottom_nav_provider.dart';
+import 'package:job_app/providers/bottom_nav_provider.dart';
 import 'package:job_app/service/auth_service.dart';
 import 'package:job_app/service/drop_box_upload_service.dart';
 

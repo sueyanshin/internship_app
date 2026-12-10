@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:job_app/core/theme/app_colors.dart';
-import 'package:job_app/screens/providers/app_auth_provider.dart';
+import 'package:job_app/providers/app_auth_provider.dart';
 import 'package:job_app/screens/auth/signup_screen.dart';
 import 'package:job_app/widgets/app_button.dart';
 import 'package:job_app/widgets/app_text_field.dart';

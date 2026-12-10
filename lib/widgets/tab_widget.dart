@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:job_app/core/theme/app_colors.dart';
 import 'package:job_app/models/internship.dart';
-import 'package:job_app/screens/providers/tab_provider.dart';
+import 'package:job_app/providers/tab_provider.dart';
 import 'package:job_app/widgets/about_widget.dart';
 import 'package:job_app/widgets/benefits_widget.dart';
 import 'package:job_app/widgets/requirement_widget.dart';
