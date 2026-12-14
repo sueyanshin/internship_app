@@ -31,7 +31,7 @@ class _ManagePostsScreenState extends State<ManagePostsScreen> {
     });
   }
 
-  Future<void> confirmDelete(
+  Future<void> _confirmDelete(
     BuildContext context,
     EmployerInternshipProvider provider,
     InternshipModel post,
@@ -41,14 +41,18 @@ class _ManagePostsScreenState extends State<ManagePostsScreen> {
       builder: (ctx) => AlertDialog(
         title: Text('Delete Internship?'),
         content: Text(
-          'Are you sure you want to permanently delete ${post.jobTitle}',
+          'Are you sure you want to permanently delete ${post.jobTitle}?',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
             child: const Text('Cancel'),
           ),
-          AppButton(title: 'Delete', onPressed: () => Navigator.pop(ctx, true)),
+          AppButton(
+            title: 'Delete',
+            backgroundColor: Colors.redAccent,
+            onPressed: () => Navigator.pop(ctx, true),
+          ),
         ],
       ),
     );
@@ -90,29 +94,29 @@ class _ManagePostsScreenState extends State<ManagePostsScreen> {
             ? Center(child: const CircularProgressIndicator())
             : TabBarView(
                 children: [
-                  _PostListView(
+                  _PostsListView(
                     posts: provider.posts,
                     emptyMessage: "You haven't posted any internship yet.",
-                    onCreateTap: () {},
+                    onCreateTap: () => context.push(PostInternshipScreen()),
                     onToggleStatus: (post, val) =>
                         provider.toggleStatus(post.id, val),
-                    onDelete: (post) => confirmDelete(context, provider, post),
+                    onDelete: (post) => _confirmDelete(context, provider, post),
                   ),
-                  _PostListView(
+                  _PostsListView(
                     posts: provider.activePosts,
                     emptyMessage: "No active internship posts.",
-                    onCreateTap: () {},
+                    onCreateTap: () => context.push(PostInternshipScreen()),
                     onToggleStatus: (post, val) =>
                         provider.toggleStatus(post.id, val),
-                    onDelete: (post) => confirmDelete(context, provider, post),
+                    onDelete: (post) => _confirmDelete(context, provider, post),
                   ),
-                  _PostListView(
+                  _PostsListView(
                     posts: provider.closedPosts,
                     emptyMessage: "No closed internship posts.",
                     onCreateTap: () {},
                     onToggleStatus: (post, val) =>
                         provider.toggleStatus(post.id, val),
-                    onDelete: (post) => confirmDelete(context, provider, post),
+                    onDelete: (post) => _confirmDelete(context, provider, post),
                   ),
                 ],
               ),
@@ -121,7 +125,7 @@ class _ManagePostsScreenState extends State<ManagePostsScreen> {
   }
 }
 
-class _PostListView extends StatelessWidget {
+class _PostsListView extends StatelessWidget {
   final List<InternshipModel> posts;
   final String emptyMessage;
   final VoidCallback onCreateTap;
@@ -241,8 +245,9 @@ class _ManagePostCard extends StatelessWidget {
                 ),
               ),
               PopupMenuButton(
-                itemBuilder: (_) => const [
+                itemBuilder: (_) => [
                   PopupMenuItem(
+                    onTap: onViewDetails,
                     value: 'view',
                     child: Row(
                       children: [
@@ -253,6 +258,7 @@ class _ManagePostCard extends StatelessWidget {
                     ),
                   ),
                   PopupMenuItem(
+                    onTap: onDelete,
                     value: 'delete',
                     child: Row(
                       children: [
