@@ -7,6 +7,7 @@ import 'package:job_app/core/theme/app_theme.dart';
 import 'package:job_app/firebase_options.dart';
 import 'package:job_app/providers/employer_internship_provider.dart';
 import 'package:job_app/providers/internship_post_provider.dart';
+import 'package:job_app/providers/student_internship_provider.dart';
 import 'package:job_app/screens/auth/login_screen.dart';
 import 'package:job_app/screens/main_screen.dart';
 import 'package:job_app/providers/bottom_nav_provider.dart';
@@ -51,6 +52,10 @@ Future<void> main() async {
         ChangeNotifierProvider(
           create: (_) =>
               EmployerInternshipProvider(internshipService: internshipService),
+        ),
+        ChangeNotifierProvider(
+          create: (_) =>
+              StudentInternshipProvider(internshipService: internshipService),
         ),
       ],
       child: const MyApp(),

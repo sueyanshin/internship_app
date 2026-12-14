@@ -5,7 +5,7 @@ import 'package:job_app/providers/tab_provider.dart';
 import 'package:job_app/widgets/about_widget.dart';
 import 'package:job_app/widgets/benefits_widget.dart';
 import 'package:job_app/widgets/requirement_widget.dart';
-import 'package:job_app/widgets/review_widget.dart';
+import 'package:job_app/widgets/responsibilities_widget.dart';
 import 'package:provider/provider.dart';
 
 class TabWidget extends StatefulWidget {
@@ -63,9 +63,9 @@ class _TabWidgetState extends State<TabWidget>
             controller: _tabController,
             children: [
               AboutWidget(internship: widget.internship),
-              RequirementWidget(),
-              BenefitsWidget(),
-              ReviewsWidget(),
+              RequirementWidget(internship: widget.internship),
+              ResponsibilitiesWidget(internship: widget.internship),
+              BenefitsWidget(internship: widget.internship),
             ],
           ),
         ),

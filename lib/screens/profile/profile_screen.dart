@@ -30,10 +30,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
         title: Text("Sign out"),
         content: Text("Are you sure you want to sign out?"),
         actions: [
-          AppButton(
-            backgroundColor: Colors.transparent,
+          TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            title: 'Cancel',
+            child: Text('Cancel'),
           ),
           AppButton(
             title: 'Sign out',
@@ -121,15 +120,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     onPressed: provider.isLoading
                         ? null
                         : () => _confirmSignOut(context),
-
-                    //  () async {
-                    //     await provider.signOut();
-                    //     provider.clearUser();
-                    //     if (context.mounted) {
-                    //       Navigator.of(context)
-                    //           .popUntil((route) => route.isFirst);
-                    //     }
-                    //   },
                     icon: Icon(Icons.logout),
 
                     label: Text('Sign out'),

@@ -1,10 +1,51 @@
 import 'package:flutter/material.dart';
+import 'package:job_app/core/theme/app_colors.dart';
+import 'package:job_app/models/internship.dart';
 
 class BenefitsWidget extends StatelessWidget {
-  const new({super.key});
+  const new({super.key, required this.internship});
+  final InternshipModel internship;
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: Text('Benefits'));
+    final theme = Theme.of(context);
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: .start,
+        children: [
+          if (internship.benefits.isNotEmpty) ...[
+            Text(
+              'Benefits',
+              style: theme.textTheme.titleSmall!.copyWith(fontWeight: .bold),
+            ),
+            const SizedBox(height: 10),
+
+            ListView.builder(
+              shrinkWrap: true,
+              scrollDirection: Axis.vertical,
+              physics: NeverScrollableScrollPhysics(),
+              itemCount: internship.benefits.length,
+              itemBuilder: (context, index) {
+                return Row(
+                  crossAxisAlignment: .center,
+                  children: [
+                    Icon(Icons.circle, size: 10, color: AppColors.primary),
+                    const SizedBox(width: 4),
+                    Expanded(
+                      child: Text(
+                        internship.requirements[index],
+                        style: theme.textTheme.bodyMedium!.copyWith(
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ],
+        ],
+      ),
+    );
   }
 }

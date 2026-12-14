@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:job_app/core/extension/navigation_extension.dart';
 import 'package:job_app/data/mock_data.dart';
-import 'package:job_app/screens/shared/job_details_screen.dart';
+import 'package:job_app/providers/student_internship_provider.dart';
+import 'package:job_app/screens/shared/internship_details_screen.dart';
 import 'package:job_app/screens/student/my_progress_screen.dart';
 import 'package:job_app/providers/app_auth_provider.dart';
 import 'package:job_app/widgets/banner_card.dart';
 import 'package:job_app/widgets/header_section.dart';
-import 'package:job_app/widgets/job_card.dart';
+import 'package:job_app/widgets/internship_card.dart';
 import 'package:job_app/widgets/menu_item.dart';
 import 'package:job_app/widgets/skill_widget.dart';
 import 'package:job_app/widgets/title_see_all_widget.dart';
@@ -23,12 +25,17 @@ class _StudentHomeScreenState extends State<StudentHomeScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
       context.read<AppAuthProvider>().fetchUserProfile();
+      context.read<StudentInternshipProvider>().listenToActiveInternships();
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    final studentProvider = context.watch<StudentInternshipProvider>();
+    final recentInternships = studentProvider.recentInternships;
+
     return SafeArea(
       child: Scaffold(
         body: CustomScrollView(
@@ -117,29 +124,47 @@ class _StudentHomeScreenState extends State<StudentHomeScreen> {
               ),
             ),
 
-            SliverList(
-              delegate: SliverChildBuilderDelegate((context, index) {
-                return Padding(
-                  padding: const EdgeInsets.only(
-                    bottom: 10.0,
-                    left: 16,
-                    right: 16,
+            if (studentProvider.isLoading && recentInternships.isEmpty)
+              const SliverToBoxAdapter(
+                child: Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(24.0),
+                    child: CircularProgressIndicator(),
                   ),
-                  child: JobCard(
-                    internship: internships[index],
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              JobDetailsScreen(internship: internships[index]),
-                        ),
-                      );
-                    },
+                ),
+              )
+            else if (recentInternships.isEmpty)
+              const SliverToBoxAdapter(
+                child: Center(
+                  child: Padding(
+                    padding: .all(24),
+                    child: Text('No internships available right now.'),
                   ),
-                );
-              }, childCount: internships.length),
-            ),
+                ),
+              )
+            else
+              SliverList(
+                delegate: SliverChildBuilderDelegate((context, index) {
+                  return Padding(
+                    padding: const EdgeInsets.only(
+                      bottom: 10.0,
+                      left: 16,
+                      right: 16,
+                    ),
+
+                    child: InternshipCard(
+                      internship: recentInternships[index],
+                      onTap: () {
+                        context.push(
+                          InternshipDetailsScreen(
+                            internship: recentInternships[index],
+                          ),
+                        );
+                      },
+                    ),
+                  );
+                }, childCount: recentInternships.length),
+              ),
 
             SliverToBoxAdapter(
               child: Padding(

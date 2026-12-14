@@ -2,18 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:job_app/core/theme/app_colors.dart';
 import 'package:job_app/models/internship.dart';
 import 'package:job_app/widgets/app_button.dart';
+import 'package:job_app/widgets/company_logo.dart';
 import 'package:job_app/widgets/horoizontal_image_list.dart';
 import 'package:job_app/widgets/tab_widget.dart';
 
-class JobDetailsScreen extends StatefulWidget {
+class InternshipDetailsScreen extends StatefulWidget {
   const new({super.key, required this.internship});
   final InternshipModel internship;
 
   @override
-  State<JobDetailsScreen> createState() => _JobDetailsScreenState();
+  State<InternshipDetailsScreen> createState() =>
+      _InternshipDetailsScreenState();
 }
 
-class _JobDetailsScreenState extends State<JobDetailsScreen> {
+class _InternshipDetailsScreenState extends State<InternshipDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -51,13 +53,13 @@ class _JobDetailsScreenState extends State<JobDetailsScreen> {
                     const SizedBox(height: 10),
                     Row(
                       children: [
-                        Image.asset(
-                          widget.internship.companyLogoUrl!,
-                          width: 40,
+                        CompanyLogo(
+                          logoUrl: widget.internship.companyLogoUrl,
+                          size: 40,
                         ),
                         const SizedBox(width: 10),
                         Text(
-                          widget.internship.companyName!,
+                          widget.internship.companyName ?? 'Verified Employer',
                           style: theme.textTheme.titleMedium,
                         ),
                       ],

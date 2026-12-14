@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:job_app/core/theme/app_colors.dart';
 import 'package:job_app/models/internship.dart';
+import 'package:job_app/widgets/company_logo.dart';
+import 'package:job_app/core/extension/timestamp_extension.dart';
 
-class JobCard extends StatelessWidget {
-  const JobCard({super.key, required this.internship, required this.onTap});
+class InternshipCard extends StatelessWidget {
+  const InternshipCard({
+    super.key,
+    required this.internship,
+    required this.onTap,
+  });
 
   final InternshipModel internship;
   final VoidCallback onTap;
@@ -33,15 +39,7 @@ class JobCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             // Company Logo
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.asset(
-                internship.companyLogoUrl ?? "",
-                fit: BoxFit.cover,
-                width: 50,
-                height: 50,
-              ),
-            ),
+            CompanyLogo(logoUrl: internship.companyLogoUrl),
             const SizedBox(width: 12),
 
             Expanded(
@@ -101,7 +99,7 @@ class JobCard extends StatelessWidget {
                       ),
                       const Spacer(),
                       Text(
-                        internship.createdAt.toString(),
+                        internship.createdAt.timeAgo(),
                         style: TextStyle(
                           color: AppColors.textSecondary,
                           fontSize: 12,

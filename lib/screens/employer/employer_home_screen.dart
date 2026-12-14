@@ -6,7 +6,7 @@ import 'package:job_app/providers/app_auth_provider.dart';
 import 'package:job_app/providers/employer_internship_provider.dart';
 import 'package:job_app/screens/employer/manage_posts_screen.dart';
 import 'package:job_app/screens/employer/post_internship_screen.dart';
-import 'package:job_app/screens/shared/job_details_screen.dart';
+import 'package:job_app/screens/shared/internship_details_screen.dart';
 import 'package:job_app/widgets/header_section.dart';
 import 'package:provider/provider.dart';
 
@@ -121,7 +121,7 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen> {
                   applicationCount: internshipProvider.activeCount,
                   onTap: () {
                     context.push(
-                      JobDetailsScreen(
+                      InternshipDetailsScreen(
                         internship: internshipProvider.latestPost!,
                       ),
                     );

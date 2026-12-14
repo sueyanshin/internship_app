@@ -20,6 +20,7 @@ class MenuItem extends StatelessWidget {
     final theme = Theme.of(context);
     return InkWell(
       onTap: onTap,
+      borderRadius: .circular(12),
       child: Padding(
         padding: const EdgeInsets.all(8.0),
         child: Column(
