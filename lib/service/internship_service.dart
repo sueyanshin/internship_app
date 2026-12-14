@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:job_app/models/internship.dart';
 
 class InternshipService {
@@ -14,7 +15,7 @@ class InternshipService {
     final docRef = _internshipRefs.doc();
     final data = internship.toMap()
       ..['id'] = docRef.id
-      ..['created_at'] = FieldValue.serverTimestamp();
+      ..['createdAt'] = FieldValue.serverTimestamp();
 
     await docRef.set(data);
     return docRef.id;
@@ -30,7 +31,10 @@ class InternshipService {
           (snapshot) => snapshot.docs
               .map((doc) => InternshipModel.fromMap(doc.data(), docId: doc.id))
               .toList(),
-        );
+        )
+        .handleError((error) {
+          debugPrint("Firestore stream error: $error");
+        });
   }
 
   /// fetches active internships for students
@@ -52,5 +56,10 @@ class InternshipService {
     bool isActive,
   ) async {
     await _internshipRefs.doc(internshipId).update({'isActive': isActive});
+  }
+
+  // delete internship post
+  Future<void> deleteInternship(String internshipId) async {
+    await _internshipRefs.doc(internshipId).delete();
   }
 }

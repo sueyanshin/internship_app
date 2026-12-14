@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:job_app/core/theme/app_theme.dart';
 import 'package:job_app/firebase_options.dart';
+import 'package:job_app/providers/employer_internship_provider.dart';
 import 'package:job_app/providers/internship_post_provider.dart';
 import 'package:job_app/screens/auth/login_screen.dart';
 import 'package:job_app/screens/main_screen.dart';
@@ -46,6 +47,10 @@ Future<void> main() async {
         ChangeNotifierProvider(
           create: (_) =>
               InternshipPostProvider(internshipService: internshipService),
+        ),
+        ChangeNotifierProvider(
+          create: (_) =>
+              EmployerInternshipProvider(internshipService: internshipService),
         ),
       ],
       child: const MyApp(),

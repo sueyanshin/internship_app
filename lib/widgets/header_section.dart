@@ -3,9 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:job_app/core/theme/app_colors.dart';
 
 class HeaderSection extends StatelessWidget {
-  const new({super.key, required this.username, required this.profileImage});
+  const new({
+    super.key,
+    required this.username,
+    required this.profileImage,
+    this.isEmployer = false,
+  });
   final String username;
   final String profileImage;
+  final bool isEmployer;
 
   @override
   Widget build(BuildContext context) {
@@ -16,10 +22,18 @@ class HeaderSection extends StatelessWidget {
         Column(
           crossAxisAlignment: .start,
           children: [
-            Text('Hello,', style: theme.textTheme.labelLarge),
-            Text('$username 👋', style: theme.textTheme.titleLarge),
             Text(
-              "Let's build your future together!",
+              isEmployer ? "Employer" : 'Hello,',
+              style: theme.textTheme.labelLarge,
+            ),
+            Text(
+              isEmployer ? "Welcome back 👋" : '$username 👋',
+              style: theme.textTheme.titleLarge,
+            ),
+            Text(
+              isEmployer
+                  ? "Grow talent. Build your team."
+                  : "Let's build your future together!",
               style: theme.textTheme.bodySmall,
             ),
           ],
