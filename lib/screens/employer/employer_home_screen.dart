@@ -156,7 +156,7 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen> {
                     child: _QuickActionItem(
                       label: 'Manage\nPosts',
                       icon: Icons.article_rounded,
-                      onTap: () {},
+                      onTap: () => context.push(ManagePostsScreen()),
                     ),
                   ),
                   const SizedBox(width: 10),
