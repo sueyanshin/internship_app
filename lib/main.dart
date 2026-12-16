@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:job_app/core/theme/app_theme.dart';
 import 'package:job_app/firebase_options.dart';
+import 'package:job_app/providers/appplication_provider.dart';
 import 'package:job_app/providers/employer_internship_provider.dart';
 import 'package:job_app/providers/internship_post_provider.dart';
 import 'package:job_app/providers/student_internship_provider.dart';
@@ -14,6 +15,7 @@ import 'package:job_app/providers/bottom_nav_provider.dart';
 import 'package:job_app/providers/tab_provider.dart';
 import 'package:job_app/providers/app_auth_provider.dart';
 import 'package:job_app/screens/auth/complete_profile_setup_screen.dart';
+import 'package:job_app/service/application_service.dart';
 import 'package:job_app/service/auth_service.dart';
 import 'package:job_app/service/drop_box_upload_service.dart';
 import 'package:job_app/service/internship_service.dart';
@@ -33,6 +35,7 @@ Future<void> main() async {
   final authService = AuthService(auth: firebaseAuth, firestore: firestore);
   final dropBoxUploadService = DropBoxUploadService();
   final internshipService = InternshipService(firestore: firestore);
+  final applicationService = ApplicationService(firestore: firestore);
 
   runApp(
     MultiProvider(
@@ -56,6 +59,10 @@ Future<void> main() async {
         ChangeNotifierProvider(
           create: (_) =>
               StudentInternshipProvider(internshipService: internshipService),
+        ),
+        ChangeNotifierProvider(
+          create: (_) =>
+              ApplicationProvider(applicationService: applicationService),
         ),
       ],
       child: const MyApp(),

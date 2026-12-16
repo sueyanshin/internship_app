@@ -18,9 +18,6 @@ class StudentInternshipProvider extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
   List<InternshipModel> get recentInternships => _internships.take(3).toList();
-  // _internships.length >= 3
-  //     ? _internships.take(3).toList()
-  //     : _internships.toList();
 
   void listenToActiveInternships() {
     if (_subscription != null) return;

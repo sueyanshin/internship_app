@@ -8,13 +8,14 @@ class AppTextField extends StatelessWidget {
     required this.labelText,
     this.extraLabelText,
     required this.hintText,
-    required this.isPassword,
+    this.isPassword = false,
     this.prefixIcon,
     this.suffixIcon,
     this.keyboardType = .text,
     this.validator,
     required this.textInputAction,
     this.isEnabled = true,
+    this.maxLines = 1,
   });
 
   final String labelText;
@@ -29,6 +30,7 @@ class AppTextField extends StatelessWidget {
   final bool isPassword;
   final TextInputAction textInputAction;
   final bool isEnabled;
+  final int maxLines;
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +61,7 @@ class AppTextField extends StatelessWidget {
           obscureText: isPassword,
           keyboardType: .visiblePassword,
           textInputAction: .next,
-          maxLines: 1,
+          maxLines: maxLines,
           enabled: isEnabled,
           decoration: InputDecoration(
             hint: Text(hintText),
