@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:googleapis/securitycenter/v1.dart';
 import 'package:job_app/models/application_model.dart';
 import 'package:job_app/models/internship.dart';
 import 'package:job_app/models/user_model.dart';
@@ -21,6 +22,23 @@ class ApplicationProvider extends ChangeNotifier {
   List<ApplicationModel> get myApplications => _myApplications;
   bool get isSubmitting => _isSubmitting;
   String? get errorMessage => _errorMessage;
+
+  List<ApplicationModel> get activeApplications => _myApplications
+      .where(
+        (app) =>
+            app.status == ApplicationStatus.pending ||
+            app.status == ApplicationStatus.reviewed ||
+            app.status == ApplicationStatus.shortlisted,
+      )
+      .toList();
+
+  List<ApplicationModel> get completedApplication => _myApplications
+      .where(
+        (app) =>
+            app.status == ApplicationStatus.rejected ||
+            app.status == ApplicationStatus.accepted,
+      )
+      .toList();
 
   /// check aleady applied
   bool hasApplied(String internshipId) {
