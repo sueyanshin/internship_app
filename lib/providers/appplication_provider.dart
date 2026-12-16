@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:googleapis/securitycenter/v1.dart';
 import 'package:job_app/models/application_model.dart';
 import 'package:job_app/models/internship.dart';
 import 'package:job_app/models/user_model.dart';
@@ -12,18 +11,19 @@ class ApplicationProvider extends ChangeNotifier {
 
   new({required this._applicationService});
 
-  StreamSubscription<List<ApplicationModel>>? _subscription;
+  // Student
+  StreamSubscription<List<ApplicationModel>>? _studentSubscription;
   String? _currentStudentId;
 
-  List<ApplicationModel> _myApplications = [];
+  List<ApplicationModel> _studentApplications = [];
   bool _isSubmitting = false;
   String? _errorMessage;
 
-  List<ApplicationModel> get myApplications => _myApplications;
+  List<ApplicationModel> get studentApplications => _studentApplications;
   bool get isSubmitting => _isSubmitting;
   String? get errorMessage => _errorMessage;
 
-  List<ApplicationModel> get activeApplications => _myApplications
+  List<ApplicationModel> get activeApplications => _studentApplications
       .where(
         (app) =>
             app.status == ApplicationStatus.pending ||
@@ -32,7 +32,7 @@ class ApplicationProvider extends ChangeNotifier {
       )
       .toList();
 
-  List<ApplicationModel> get completedApplication => _myApplications
+  List<ApplicationModel> get completedApplication => _studentApplications
       .where(
         (app) =>
             app.status == ApplicationStatus.rejected ||
@@ -40,25 +40,48 @@ class ApplicationProvider extends ChangeNotifier {
       )
       .toList();
 
+  // employer
+  StreamSubscription<List<ApplicationModel>>? _employerSubscription;
+  String? _currentEmployerId;
+  List<ApplicationModel> _employerApplications = [];
+
+  List<ApplicationModel> get employerApplications => _employerApplications;
+
+  List<ApplicationModel> get pendingEmployerApplications =>
+      _employerApplications
+          .where(
+            (application) =>
+                application.status == ApplicationStatus.accepted ||
+                application.status == ApplicationStatus.rejected,
+          )
+          .toList();
+
+  /// Optional: filter applicants for a specific internship post
+  List<ApplicationModel> applicationsForInternship(String internshipId) {
+    return _employerApplications
+        .where((app) => app.internshipId == internshipId)
+        .toList();
+  }
+
   /// check aleady applied
   bool hasApplied(String internshipId) {
-    return myApplications.any((app) => app.internshipId == internshipId);
+    return studentApplications.any((app) => app.internshipId == internshipId);
   }
 
   void listenToStudentApplications(String studentId) {
     if (studentId.isEmpty || _currentStudentId == studentId) return;
 
     _currentStudentId = studentId;
-    _subscription?.cancel();
-    _subscription = _applicationService
+    _studentSubscription?.cancel();
+    _studentSubscription = _applicationService
         .getStudentApplications(studentId)
         .listen(
           (data) {
-            _myApplications = data;
+            _studentApplications = data;
             notifyListeners();
           },
           onError: (e) {
-            _subscription = null;
+            _studentSubscription = null;
             _currentStudentId = null;
             debugPrint('Student applications stream error: $e');
             notifyListeners();
@@ -93,7 +116,7 @@ class ApplicationProvider extends ChangeNotifier {
       );
       await _applicationService.submitApplication(application);
       if (!hasApplied(internship.id)) {
-        _myApplications = [application, ..._myApplications];
+        _studentApplications = [application, ..._studentApplications];
       }
       return true;
     } catch (e) {
@@ -105,11 +128,43 @@ class ApplicationProvider extends ChangeNotifier {
     }
   }
 
+  void listenToEmployerApplications(String employerId) {
+    if (employerId.isEmpty || _currentEmployerId == employerId) return;
+
+    _currentEmployerId = employerId;
+    _employerSubscription?.cancel();
+    _employerSubscription = _applicationService
+        .getEmploerApplications(employerId)
+        .listen(
+          (data) {
+            _employerApplications = data;
+            notifyListeners();
+          },
+          onError: (e) {
+            _employerSubscription = null;
+            _currentEmployerId = null;
+            debugPrint('Employer applications stream error: $e');
+          },
+        );
+  }
+
+  Future<void> updateStatus(
+    String applicationId,
+    ApplicationStatus status,
+  ) async {
+    await _applicationService.updateApplicationStatus(applicationId, status);
+  }
+
   void clear() {
-    _subscription?.cancel();
-    _subscription = null;
+    _studentSubscription?.cancel();
+    _studentSubscription = null;
     _currentStudentId = null;
-    _myApplications = [];
+    _studentApplications = [];
+
+    _employerSubscription?.cancel();
+    _employerSubscription = null;
+    _currentEmployerId = null;
+    _employerApplications = [];
     _isSubmitting = false;
     _errorMessage = null;
     notifyListeners();
@@ -117,7 +172,8 @@ class ApplicationProvider extends ChangeNotifier {
 
   @override
   void dispose() {
-    _subscription?.cancel();
+    _studentSubscription?.cancel();
+    _employerSubscription?.cancel();
     super.dispose();
   }
 }

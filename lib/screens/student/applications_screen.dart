@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:job_app/core/extension/navigation_extension.dart';
 import 'package:job_app/core/theme/app_colors.dart';
 import 'package:job_app/models/application_model.dart';
 import 'package:job_app/providers/app_auth_provider.dart';
 import 'package:job_app/providers/appplication_provider.dart';
-import 'package:job_app/screens/shared/internship_details_screen.dart';
 import 'package:provider/provider.dart';
 
 class ApplicationsScreen extends StatefulWidget {
@@ -38,7 +36,7 @@ class _ApplicationsScreenState extends State<ApplicationsScreen> {
 
           bottom: TabBar(
             tabs: [
-              Tab(text: 'All (${provider.myApplications.length})'),
+              Tab(text: 'All (${provider.studentApplications.length})'),
               Tab(text: 'In Review (${provider.activeApplications.length})'),
               Tab(text: 'Closed (${provider.completedApplication.length})'),
             ],
@@ -47,7 +45,7 @@ class _ApplicationsScreenState extends State<ApplicationsScreen> {
         body: TabBarView(
           children: [
             ApplicationsList(
-              applications: provider.myApplications,
+              applications: provider.studentApplications,
               emptyMessage: 'You haven\'t applied to any internships yet.',
             ),
             ApplicationsList(

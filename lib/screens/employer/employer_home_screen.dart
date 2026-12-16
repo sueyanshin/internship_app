@@ -3,9 +3,11 @@ import 'package:job_app/core/extension/navigation_extension.dart';
 import 'package:job_app/core/theme/app_colors.dart';
 import 'package:job_app/models/internship.dart';
 import 'package:job_app/providers/app_auth_provider.dart';
+import 'package:job_app/providers/appplication_provider.dart';
 import 'package:job_app/providers/employer_internship_provider.dart';
 import 'package:job_app/screens/employer/manage_posts_screen.dart';
 import 'package:job_app/screens/employer/post_internship_screen.dart';
+import 'package:job_app/screens/employer/view_applicants_screen.dart';
 import 'package:job_app/screens/shared/internship_details_screen.dart';
 import 'package:job_app/widgets/header_section.dart';
 import 'package:provider/provider.dart';
@@ -28,6 +30,10 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen> {
       context.read<EmployerInternshipProvider>().listenToEmployerInternship(
         employerId,
       );
+
+      context.read<ApplicationProvider>().listenToEmployerApplications(
+        employerId,
+      );
     });
   }
 
@@ -35,6 +41,8 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen> {
   Widget build(BuildContext context) {
     final employer = context.read<AppAuthProvider>().userProfile!;
     final internshipProvider = context.watch<EmployerInternshipProvider>();
+    final applicationProvider = context.watch<ApplicationProvider>();
+    final applicationCount = applicationProvider.employerApplications.length;
 
     return Scaffold(
       body: SafeArea(
@@ -45,7 +53,6 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen> {
             crossAxisAlignment: .start,
             children: [
               // HEADER SECTION
-
               HeaderSection(
                 username: employer.name,
                 profileImage: employer.profileUrl!,
@@ -57,7 +64,7 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen> {
               // BANNER
               _StatsBanner(
                 activePosts: internshipProvider.activeCount,
-                applicationsCount: 100,
+                applicationsCount: applicationCount,
                 rating: 1,
               ),
 
@@ -164,7 +171,7 @@ class _EmployerHomeScreenState extends State<EmployerHomeScreen> {
                     child: _QuickActionItem(
                       label: 'View\nApplicants',
                       icon: Icons.people_alt_rounded,
-                      onTap: () {},
+                      onTap: () => context.push(ViewApplicantsScreen()),
                     ),
                   ),
                   const SizedBox(width: 10),

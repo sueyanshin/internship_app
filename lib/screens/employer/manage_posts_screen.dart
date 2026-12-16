@@ -6,7 +6,7 @@ import 'package:job_app/models/internship.dart';
 import 'package:job_app/providers/app_auth_provider.dart';
 import 'package:job_app/providers/employer_internship_provider.dart';
 import 'package:job_app/screens/employer/post_internship_screen.dart';
-import 'package:job_app/screens/shared/internship_details_screen.dart';
+import 'package:job_app/screens/employer/view_applicants_screen.dart';
 import 'package:job_app/widgets/app_button.dart';
 import 'package:provider/provider.dart';
 
@@ -181,8 +181,12 @@ class _PostsListView extends StatelessWidget {
           post: post,
           onToggleStatus: (val) => onToggleStatus(post, val),
           onDelete: () => onDelete(post),
-          onViewDetails: () =>
-              context.push(InternshipDetailsScreen(internship: post)),
+          onViewDetails: () => context.push(
+            ViewApplicantsScreen(
+              internshipId: post.id,
+              internshipTitle: post.jobTitle,
+            ),
+          ),
         );
       }),
     );
